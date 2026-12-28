@@ -2,4 +2,4 @@ register 200 {"response":{"account_id":"9d57d31e-2e1a-4538-b09b-3fea08649174","d
 exchange FAIL 400 {
   "error": "invalid_auth_code",
   "error_description": "The authorization code is invalid. It may have already been used or expired. Request a new sign in session to generate a new code.",
-  "referenceID": "07f5cf75-6a9e-4c1c-bb27-1aee2b3d230a-1798468643178. For more information, visit: https://de
+  "referenceID": "ee58b0db-8dd6-4b4c-8c97-26af6e8d8293-1798468791617. For more information, visit: https://de
