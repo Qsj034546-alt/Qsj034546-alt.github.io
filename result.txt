@@ -1,5 +1,5 @@
-register 424 {"response":null,"error":"Public key download failed for https://qsj034546-alt.github.io/.well-known/appspecific/com.tesla.3p.public-key.pem, error: Timeout was reached","error_description":"","txid":
+register 200 {"response":{"account_id":"9d57d31e-2e1a-4538-b09b-3fea08649174","domain":"qsj034546-alt.github.io","name":"Jarvis Car Assistant","description":"个人车辆助手应用，帮助车主通过AI语音助手查看自己车辆的状态，包括电量、续航里程、车内温度、锁车状态和充电情况
 exchange FAIL 400 {
   "error": "invalid_auth_code",
   "error_description": "The authorization code is invalid. It may have already been used or expired. Request a new sign in session to generate a new code.",
-  "referenceID": "b9d4fbd6-800c-49d2-afa3-7a88b4bd2e3c-1798470376716. For more information, visit: https://de
+  "referenceID": "178b67b5-7a29-427b-8461-d309c60089df-1798470463800. For more information, visit: https://de
