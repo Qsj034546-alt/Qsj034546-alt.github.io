@@ -15,7 +15,7 @@ def finish(ok):
 
 # Decrypt refresh token with client secret as passphrase
 try:
-    subprocess.run(["bash", "-c", "tr -d "[:space:]" < refresh.enc.b64 | base64 -d > refresh.enc"], check=True)
+    subprocess.run(['bash', '-c', 'tr -d "[:space:]" < refresh.enc.b64 | base64 -d > refresh.enc'], check=True)
 except Exception as e:
     result.append(f"b64 decode FAIL {e}")
     finish(False)
