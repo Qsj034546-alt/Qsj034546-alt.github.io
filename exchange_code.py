@@ -14,6 +14,28 @@ def finish(ok):
     subprocess.run(["git", "push"])
     raise SystemExit(0 if ok else 1)
 
+# Register partner account first
+pbody = urllib.parse.urlencode({
+    "grant_type": "client_credentials", "client_id": CID,
+    "client_secret": SECRET,
+    "scope": "openid vehicle_device_data vehicle_location vehicle_cmds vehicle_charging_cmds",
+    "audience": "https://fleet-api.prd.cn.vn.cloud.tesla.cn"}).encode()
+preq = urllib.request.Request("https://auth.tesla.cn/oauth2/v3/token", data=pbody,
+    headers={"Content-Type": "application/x-www-form-urlencoded"})
+try:
+    ptok = json.loads(urllib.request.urlopen(preq, timeout=30).read())["access_token"]
+    rreq = urllib.request.Request(
+        "https://fleet-api.prd.cn.vn.cloud.tesla.cn/api/1/partner_accounts",
+        method="POST", data=json.dumps({"domain": "qsj034546-alt.github.io"}).encode(),
+        headers={"Authorization": "Bearer " + ptok, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(rreq, timeout=30) as resp:
+            result.append(f"register {resp.status} {resp.read().decode()[:200]}")
+    except urllib.error.HTTPError as e:
+        result.append(f"register {e.code} {e.read().decode()[:200]}")
+except Exception as e:
+    result.append(f"partner token FAIL {e}")
+
 body = urllib.parse.urlencode({
     "grant_type": "authorization_code",
     "client_id": CID,
