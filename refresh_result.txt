@@ -1,1 +1,2 @@
-b64 decode FAIL Command '['bash', '-c', 'base64 -d refresh.enc.b64 > refresh.enc']' returned non-zero exit status 1.
+refresh OK keys: access_token,refresh_token,id_token,expires_in,token_type
+encrypt rc=0/0/0
