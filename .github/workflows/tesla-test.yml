@@ -1,1 +1,12 @@
-
+name: tesla-connectivity-test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+•  name: Probe Tesla China endpoints
+        run: |
+          echo "token endpoint:"
+          curl -s -o /dev/null -w '%{http_code}\n' -X POST https://auth.tesla.cn/oauth2/v3/token || true
+          echo "fleet api:"
+          curl -s -o /dev/null -w '%{http_code}\n' https://fleet-api.prd.cn.vn.cloud.tesla.cn/api/1/vehicles || true
