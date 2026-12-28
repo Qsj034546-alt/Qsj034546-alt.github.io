@@ -33,9 +33,14 @@ except urllib.error.HTTPError as e:
     finish(False)
 
 open("/tmp/tokens.json", "w").write(json.dumps(data))
-r = subprocess.run(
-    ["openssl", "cms", "-encrypt", "-binary", "-aes-256-cbc",
-     "-in", "/tmp/tokens.json", "-outform", "DER", "-out", "tokens.enc",
-     "public-key.pem"], capture_output=True, text=True)
-result.append(f"encrypt rc={r.returncode} {r.stderr[:200]}")
-finish(r.returncode == 0)
+subprocess.run(["openssl", "rand", "-out", "/tmp/key.bin", "32"], check=True)
+r1 = subprocess.run(
+    ["openssl", "enc", "-aes-256-cbc", "-salt", "-pbkdf2",
+     "-in", "/tmp/tokens.json", "-out", "tokens.enc", "-pass", "file:/tmp/key.bin"],
+    capture_output=True, text=True)
+r2 = subprocess.run(
+    ["openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", "rsa-public.pem",
+     "-pkeyopt", "rsa_padding_mode:oaep", "-in", "/tmp/key.bin", "-out", "key.enc"],
+    capture_output=True, text=True)
+result.append(f"encrypt rc={r1.returncode}/{r2.returncode} {r1.stderr[:100]} {r2.stderr[:100]}")
+finish(r1.returncode == 0 and r2.returncode == 0)
