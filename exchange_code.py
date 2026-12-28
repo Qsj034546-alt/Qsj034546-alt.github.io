@@ -3,6 +3,16 @@ import json, os, subprocess, urllib.request, urllib.parse, urllib.error
 CID = "a0c62eaa-f75a-4ab6-8bfb-b7050157004d"
 SECRET = os.environ["TESLA_CLIENT_SECRET"]
 code = open("auth_code.txt").read().strip()
+result = []
+
+def finish(ok):
+    open("result.txt", "w").write("\n".join(result))
+    subprocess.run(["git", "config", "user.email", "jarvis@local"])
+    subprocess.run(["git", "config", "user.name", "jarvis"])
+    subprocess.run(["git", "add", "-A"])
+    subprocess.run(["git", "commit", "-m", "Exchange result"])
+    subprocess.run(["git", "push"])
+    raise SystemExit(0 if ok else 1)
 
 body = urllib.parse.urlencode({
     "grant_type": "authorization_code",
@@ -17,23 +27,15 @@ req = urllib.request.Request(
     headers={"Content-Type": "application/x-www-form-urlencoded"})
 try:
     data = json.loads(urllib.request.urlopen(req, timeout=30).read())
+    result.append("exchange OK keys: " + ",".join(data.keys()))
 except urllib.error.HTTPError as e:
-    print("exchange FAIL", e.code, e.read().decode()[:300])
-    raise SystemExit(1)
-print("exchange OK, keys:", list(data.keys()))
+    result.append(f"exchange FAIL {e.code} {e.read().decode()[:300]}")
+    finish(False)
 
-# Encrypt tokens with Jarvis public key (EC P-256) via openssl CMS
 open("/tmp/tokens.json", "w").write(json.dumps(data))
-subprocess.run(
+r = subprocess.run(
     ["openssl", "cms", "-encrypt", "-binary", "-aes-256-cbc",
      "-in", "/tmp/tokens.json", "-outform", "DER", "-out", "tokens.enc",
-     "public-key.pem"],
-    check=True)
-print("tokens encrypted")
-
-subprocess.run(["git", "config", "user.email", "jarvis@local"], check=True)
-subprocess.run(["git", "config", "user.name", "jarvis"], check=True)
-subprocess.run(["git", "add", "tokens.enc"], check=True)
-subprocess.run(["git", "commit", "-m", "Store encrypted Tesla tokens"], check=True)
-subprocess.run(["git", "push"], check=True)
-print("tokens committed")
+     "public-key.pem"], capture_output=True, text=True)
+result.append(f"encrypt rc={r.returncode} {r.stderr[:200]}")
+finish(r.returncode == 0)
