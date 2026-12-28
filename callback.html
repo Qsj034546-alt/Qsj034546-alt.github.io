@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla 授权完成</title>
+<style>body{font-family:-apple-system,sans-serif;margin:40px 20px;text-align:center}code{display:block;word-break:break-all;background:#f2f2f2;padding:16px;border-radius:12px;margin:20px 0;font-size:14px}button{background:#cc0000;color:#fff;border:0;padding:14px 28px;border-radius:24px;font-size:16px}</style>
+</head>
+<body>
+<h2>授权完成</h2>
+<p>点下面的按钮复制授权码，然后发给贾维斯。</p>
+<code id="c">读取中…</code>
+<button onclick="copy()">复制授权码</button>
+<p id="m"></p>
+<script>
+var code=new URLSearchParams(location.search).get('code')||'没有找到授权码，请截图发给贾维斯';
+document.getElementById('c').textContent=code;
+function copy(){navigator.clipboard.writeText(code).then(function(){document.getElementById('m').textContent='已复制，去微信粘贴发给贾维斯吧。';});}
+</script>
+</body>
+</html>
