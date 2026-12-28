@@ -1,0 +1,1 @@
+b64 decode FAIL Command '['bash', '-c', 'base64 -d refresh.enc.b64 > refresh.enc']' returned non-zero exit status 1.
