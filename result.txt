@@ -1,2 +1,5 @@
-exchange OK keys: access_token,refresh_token,id_token,expires_in,state,token_type
-encrypt rc=0/0  
+register 412 {"response":null,"error":"Root domain qsj034546-alt.github.io must match registered allowed origin on https://developer.tesla.cn/dashboard/app-details/a0c62eaa-f75a-4ab6-8bfb-b7050157004d","error_desc
+exchange FAIL 400 {
+  "error": "invalid_auth_code",
+  "error_description": "The authorization code is invalid. It may have already been used or expired. Request a new sign in session to generate a new code.",
+  "referenceID": "5bdd096a-f406-4b07-81fd-dae8cdf36bdb-1798467485705. For more information, visit: https://de
