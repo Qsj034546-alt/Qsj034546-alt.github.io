@@ -14,6 +14,7 @@ def finish(ok):
     raise SystemExit(0 if ok else 1)
 
 # Decrypt refresh token with client secret as passphrase
+subprocess.run(["bash", "-c", "base64 -d refresh.enc.b64 > refresh.enc"], check=True)
 r = subprocess.run(
     ["openssl", "enc", "-d", "-aes-256-cbc", "-salt", "-pbkdf2",
      "-in", "refresh.enc", "-out", "/tmp/refresh.txt", "-pass", "env:TESLA_CLIENT_SECRET"],
@@ -57,5 +58,6 @@ r3 = subprocess.run(
     ["openssl", "enc", "-aes-256-cbc", "-salt", "-pbkdf2",
      "-in", "/tmp/refresh2.txt", "-out", "refresh.enc", "-pass", "env:TESLA_CLIENT_SECRET"],
     capture_output=True, text=True)
+subprocess.run(["bash", "-c", "base64 -w0 refresh.enc > refresh.enc.b64"], check=True)
 result.append(f"encrypt rc={r1.returncode}/{r2.returncode}/{r3.returncode}")
 finish(r1.returncode == 0 and r2.returncode == 0 and r3.returncode == 0)
