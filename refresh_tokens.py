@@ -5,7 +5,7 @@ SECRET = os.environ["TESLA_CLIENT_SECRET"]
 result = []
 
 def finish(ok):
-    open("result.txt", "w").write("\n".join(result))
+    open("refresh_result.txt", "w").write("\n".join(result))
     subprocess.run(["git", "config", "user.email", "jarvis@local"])
     subprocess.run(["git", "config", "user.name", "jarvis"])
     subprocess.run(["git", "add", "-A"])
@@ -30,6 +30,7 @@ body = urllib.parse.urlencode({
     "client_secret": SECRET,
     "refresh_token": refresh,
     "scope": "openid offline_access vehicle_device_data vehicle_location vehicle_cmds vehicle_charging_cmds",
+    "audience": "https://fleet-api.prd.cn.vn.cloud.tesla.cn",
 }).encode()
 req = urllib.request.Request(
     "https://auth.tesla.cn/oauth2/v3/token", data=body,
