@@ -1,2 +1,5 @@
-refresh OK keys: access_token,refresh_token,id_token,expires_in,token_type
-encrypt rc=0/0/0
+refresh FAIL 401 {
+  "error": "login_required",
+  "error_description": "The refresh_token is invalid",
+  "referenceID": "b4cc96b7-9108-4bd0-8ef4-ab2fe7eded33-1798677108107. For more information, visit: https://developer.tesla.cn/docs/fleet-api#help-and-support"
+}
