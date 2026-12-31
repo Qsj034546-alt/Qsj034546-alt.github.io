@@ -11,7 +11,7 @@ def finish(ok):
     subprocess.run(["git", "add", "-A"])
     subprocess.run(["git", "commit", "-m", "Refresh result"])
     subprocess.run(["git", "push"])
-    raise SystemExit(0)
+    raise SystemExit(0 if ok else 1)
 
 # Decrypt refresh token with client secret as passphrase
 try:
