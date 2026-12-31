@@ -1,5 +1,3 @@
-register 200 {"response":{"account_id":"9d57d31e-2e1a-4538-b09b-3fea08649174","domain":"qsj034546-alt.github.io","name":"Jarvis Car Assistant","description":"个人车辆助手应用，帮助车主通过AI语音助手查看自己车辆的状态，包括电量、续航里程、车内温度、锁车状态和充电情况
-exchange FAIL 400 {
-  "error": "invalid_auth_code",
-  "error_description": "The authorization code is invalid. It may have already been used or expired. Request a new sign in session to generate a new code.",
-  "referenceID": "9777a10c-32e0-470a-9f5d-60bfdabc1d89-1798470821422. For more information, visit: https://de
+partner token FAIL <urlopen error _ssl.c:1063: The handshake operation timed out>
+exchange OK keys: access_token,refresh_token,id_token,expires_in,state,token_type
+encrypt rc=0/0  
